@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>WebRTC Video Call + Chat</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>WebRTC Call & Chat</h1>
+
+      <div class="controls">
+        <label for="roomInput" class="visually-hidden">Room ID</label>
+        <input
+          id="roomInput"
+          class="room-input"
+          placeholder="Room ID (e.g. my-room)"
+        />
+        <button id="joinBtn" class="btn primary">Create / Join</button>
+        <button id="copyBtn" class="btn">Copy Link</button>
+        <button id="hangupBtn" class="btn danger" disabled>Hang Up</button>
+        <span id="status" class="status">Idle</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="video-panel">
+        <div class="video-stack">
+          <video id="remoteVideo" autoplay playsinline></video>
+          <video
+            id="localVideo"
+            autoplay
+            playsinline
+            muted
+            class="local"
+          ></video>
+        </div>
+        <div class="tips">
+          <p>
+            <strong>Tip:</strong> Open this page in two tabs, enter the same
+            Room ID, and press <em>Create / Join</em>.
+          </p>
+        </div>
+      </section>
+
+      <aside class="chat-panel">
+        <h2>Chat</h2>
+        <ul id="messages" class="messages" aria-live="polite"></ul>
+        <div class="composer">
+          <label for="chatInput" class="visually-hidden">Message</label>
+          <input id="chatInput" placeholder="Type a message and press Enter…" />
+          <button id="sendBtn" class="btn">Send</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <small>
+        For local testing only. Production apps need TURN servers for NAT
+        traversal and more robust error handling.
+      </small>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
